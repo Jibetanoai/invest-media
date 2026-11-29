@@ -31,7 +31,12 @@ function main() {
     process.exit(1);
   }
 
-  const now = new Date();
+  // "date": "YYYY-MM-DD" があればその日付で出す(投稿できなかった日を後から埋めるとき用。普段の自動投稿は使わない)
+  let now = new Date();
+  if (raw.date) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(raw.date)) { console.error("[エラー] date は YYYY-MM-DD"); process.exit(1); }
+    now = new Date(`${raw.date}T07:00:00+09:00`);
+  }
   const jstDate = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
   const y = jstDate.getFullYear();
   const m = String(jstDate.getMonth() + 1).padStart(2, "0");
